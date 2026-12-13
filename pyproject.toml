@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eval-harness-lite"
+version = "0.1.0"
+description = "Dataset-driven local LLM evaluation CLI for OpenAI-compatible servers with exact, regex and rubric-style checks."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "piolpro"}]
+
+[project.scripts]
+eval-harness-lite = "eval_harness_lite.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
