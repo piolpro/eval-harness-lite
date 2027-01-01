@@ -29,7 +29,10 @@ def check_response(case, response):
             needles = [needles]
         checks.append(("contains", all(str(x) in response for x in needles)))
     if "any_of" in case:
-        checks.append(("any_of", any(str(x) in response for x in case["any_of"])))
+        choices = case["any_of"]
+        if isinstance(choices, str):
+            choices = [choices]
+        checks.append(("any_of", any(str(x) in response for x in choices)))
     if "regex" in case:
         checks.append(("regex", re.search(case["regex"], response, re.S) is not None))
     if not checks:
@@ -66,4 +69,6 @@ def compare_reports(before, after):
     after_ids = {x["id"]: x for x in after.get("results", [])}
     regressions = sorted(k for k in before_ids.keys() & after_ids.keys() if before_ids[k]["passed"] and not after_ids[k]["passed"])
     fixes = sorted(k for k in before_ids.keys() & after_ids.keys() if not before_ids[k]["passed"] and after_ids[k]["passed"])
-    return {"before_pass_rate": before.get("pass_rate", 0), "after_pass_rate": after.get("pass_rate", 0), "regressions": regressions, "fixes": fixes}
+    return {"before_pass_rate": before.get("pass_rate", 0), "after_pass_rate": after.get("pass_rate", 0), "regressions": regressions, "fixes": fixes,
+            "missing_cases": sorted(before_ids.keys() - after_ids.keys()),
+            "new_cases": sorted(after_ids.keys() - before_ids.keys())}

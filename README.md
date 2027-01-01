@@ -35,6 +35,8 @@ eval-harness-lite run cases.jsonl --base-url http://127.0.0.1:8080/v1 --model lo
 eval-harness-lite compare baseline.json results.json
 ```
 
+For CI, use `compare baseline.json results.json --fail-on-regression` to exit 1 if any baseline case regresses or disappears. Comparisons list added and missing cases; a new failing case is not a regression against the baseline.
+
 ## Test
 
 ```bash
